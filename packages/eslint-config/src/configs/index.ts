@@ -16,6 +16,7 @@ export * from "./pnpm";
 export * from "./promise";
 export * from "./solid";
 export * from "./sort-imports";
+export * from "./svelte";
 export * from "./test";
 export * from "./toml";
 export * from "./typescript";

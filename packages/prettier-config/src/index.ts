@@ -4,9 +4,23 @@ import type { Config } from "prettier";
 
 const require = createRequire(import.meta.url);
 
-const plugins = ["astro", "jsdoc", "toml"].map((p) =>
-  require.resolve(`prettier-plugin-${p}`),
-);
+const sveltePluginPath = (() => {
+  try {
+    const pluginPath = require.resolve("prettier-plugin-svelte");
+    createRequire(pluginPath).resolve("svelte/compiler");
+
+    return pluginPath;
+  } catch {
+    return undefined;
+  }
+})();
+
+const plugins = [
+  ...["astro", "jsdoc", "toml"].map((p) =>
+    require.resolve(`prettier-plugin-${p}`),
+  ),
+  ...(sveltePluginPath ? [sveltePluginPath] : []),
+];
 
 export default {
   useTabs: false,
@@ -23,6 +37,16 @@ export default {
         parser: "angular",
       },
     },
+    ...(sveltePluginPath
+      ? [
+          {
+            files: "*.svelte",
+            options: {
+              parser: "svelte",
+            },
+          },
+        ]
+      : []),
     {
       files: ["*.json", "*.json5", "*.jsonc", ".eslintrc"],
       options: {

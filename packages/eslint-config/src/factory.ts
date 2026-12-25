@@ -23,6 +23,7 @@ import {
   promise,
   solid,
   sortImports,
+  svelte,
   test,
   toml,
   typescript,
@@ -75,6 +76,7 @@ export function so1ve(
     ignores: userIgnores = [],
     pnpm: enablePnpm = !!findUpSync("pnpm-workspace.yaml"),
     solid: enableSolid = isPackageExists("solid-js"),
+    svelte: enableSvelte = isPackageExists("svelte"),
     typescript: enableTypeScript = isPackageExists("typescript"),
     vue: enableVue = VuePackages.some((i) => isPackageExists(i)),
   } = options;
@@ -134,6 +136,10 @@ export function so1ve(
     componentExts.push("astro");
   }
 
+  if (enableSvelte) {
+    componentExts.push("svelte");
+  }
+
   if (enableTypeScript) {
     configs.push(
       typescript({
@@ -172,6 +178,19 @@ export function so1ve(
     configs.push(
       solid({
         overrides: getOverrides(options, "solid"),
+        typescript: !!enableTypeScript,
+      }),
+    );
+  }
+
+  if (enableSvelte) {
+    configs.push(
+      svelte({
+        overrides: getOverrides(options, "svelte"),
+        svelteConfig:
+          typeof enableSvelte === "object"
+            ? enableSvelte.svelteConfig
+            : undefined,
         typescript: !!enableTypeScript,
       }),
     );

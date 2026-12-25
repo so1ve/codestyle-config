@@ -67,6 +67,14 @@ export interface OptionsOverrides {
   overrides?: TypedFlatConfigItem["rules"];
 }
 
+export interface OptionsSvelte extends OptionsOverrides {
+  /**
+   * Pass the Svelte config object (e.g. imported from `svelte.config.js`) to
+   * `svelte-eslint-parser`.
+   */
+  svelteConfig?: Record<string, any>;
+}
+
 export interface Options extends OptionsComponentExts {
   /**
    * Enable gitignore support.
@@ -143,6 +151,13 @@ export interface Options extends OptionsComponentExts {
   solid?: boolean | OptionsOverrides;
 
   /**
+   * Enable Svelte support.
+   *
+   * @default auto-detect based on the dependencies
+   */
+  svelte?: boolean | OptionsSvelte;
+
+  /**
    * Enable JSONC support.
    *
    * @default true
@@ -194,6 +209,7 @@ export interface Options extends OptionsComponentExts {
     typescript?: TypedFlatConfigItem["rules"];
     test?: TypedFlatConfigItem["rules"];
     vue?: TypedFlatConfigItem["rules"];
+    svelte?: TypedFlatConfigItem["rules"];
     solid?: TypedFlatConfigItem["rules"];
     jsonc?: TypedFlatConfigItem["rules"];
     mdx?: TypedFlatConfigItem["rules"];

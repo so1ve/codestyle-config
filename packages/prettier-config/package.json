@@ -31,9 +31,16 @@
   "dependencies": {
     "prettier-plugin-astro": "catalog:prettier",
     "prettier-plugin-jsdoc": "catalog:prettier",
+    "prettier-plugin-svelte": "catalog:prettier",
     "prettier-plugin-toml": "catalog:prettier"
   },
   "peerDependencies": {
-    "prettier": "catalog:peers"
+    "prettier": "catalog:peers",
+    "svelte": "catalog:peers"
+  },
+  "peerDependenciesMeta": {
+    "svelte": {
+      "optional": true
+    }
   }
 }

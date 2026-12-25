@@ -16,6 +16,7 @@ const configs = await so1ve(
     perfectionist: true,
     pnpm: true,
     solid: true,
+    svelte: true,
     test: true,
     toml: true,
     typescript: true,

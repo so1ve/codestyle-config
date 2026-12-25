@@ -21,6 +21,9 @@ export const GLOB_ESLINTRC: string = "**/.eslintrc";
 export const GLOB_MARKDOWN: string = "**/*.md?(x)";
 export const GLOB_ASTRO: string = "**/*.astro";
 export const GLOB_ASTRO_TS: string = "**/*.astro/*.ts";
+export const GLOB_SVELTE: string = "**/*.svelte";
+export const GLOB_SVELTE_JS: string = "**/*.svelte.js";
+export const GLOB_SVELTE_TS: string = "**/*.svelte.ts";
 export const GLOB_VUE: string = "**/*.vue";
 export const GLOB_YAML: string = "**/*.y?(a)ml";
 export const GLOB_TOML: string = "**/*.toml";
@@ -49,6 +52,7 @@ export const GLOB_ALL_SRC: string[] = [
   GLOB_JSON5,
   GLOB_ESLINTRC,
   GLOB_MARKDOWN,
+  GLOB_SVELTE,
   GLOB_VUE,
   GLOB_YAML,
   GLOB_HTML,
@@ -69,6 +73,7 @@ export const GLOB_EXCLUDE: string[] = [
   "**/.vitepress/cache",
   "**/.nuxt",
   "**/.nitro",
+  "**/.svelte-kit",
   "**/.vercel",
   "**/.netlify",
   "**/.output",

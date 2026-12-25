@@ -1,4 +1,4 @@
-import { GLOB_ASTRO, GLOB_SRC, GLOB_VUE } from "../globs";
+import { GLOB_ASTRO, GLOB_SRC, GLOB_SVELTE, GLOB_VUE } from "../globs";
 import { pluginUnicorn } from "../plugins";
 import type { TypedFlatConfigItem } from "../types";
 
@@ -12,7 +12,7 @@ export const unicorn = (): TypedFlatConfigItem[] => [
   },
   {
     name: "so1ve/unicorn/rules",
-    files: [GLOB_SRC, GLOB_ASTRO, GLOB_VUE],
+    files: [GLOB_SRC, GLOB_ASTRO, GLOB_SVELTE, GLOB_VUE],
     // @keep-sorted
     rules: {
       "unicorn/consistent-assert": "error",
