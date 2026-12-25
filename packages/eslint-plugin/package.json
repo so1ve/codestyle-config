@@ -1,13 +1,9 @@
 {
   "name": "@so1ve/eslint-plugin",
   "version": "4.8.1",
-  "author": "Ray <i@mk1.io> (https://github.com/so1ve/)",
   "type": "module",
-  "keywords": [
-    "eslint",
-    "eslint-config",
-    "eslint-plugin"
-  ],
+  "author": "Ray <i@mk1.io> (https://github.com/so1ve/)",
+  "license": "MIT",
   "homepage": "https://github.com/so1ve/codestyle-config#readme",
   "repository": {
     "type": "git",
@@ -16,15 +12,19 @@
   "bugs": {
     "url": "https://github.com/so1ve/codestyle-config/issues"
   },
-  "license": "MIT",
+  "keywords": [
+    "eslint",
+    "eslint-config",
+    "eslint-plugin"
+  ],
+  "files": [
+    "dist"
+  ],
+  "types": "./dist/index.d.mts",
   "exports": {
     ".": "./dist/index.mjs",
     "./package.json": "./package.json"
   },
-  "types": "./dist/index.d.mts",
-  "files": [
-    "dist"
-  ],
   "publishConfig": {
     "access": "public"
   },

@@ -16,6 +16,33 @@ async function _detectCatalogUsage(): Promise<boolean> {
   return yaml.includes("catalog:") || yaml.includes("catalogs:");
 }
 
+const pnpmWorkspaceStructuredKeys = [
+  "supportedArchitectures",
+  "overrides",
+  "patchedDependencies",
+  "packageExtensions",
+  "peerDependencyRules",
+  "configDependencies",
+  "allowBuilds",
+  "onlyBuiltDependencies",
+  "ignoredBuiltDependencies",
+  "neverBuiltDependencies",
+  "allowedDeprecatedVersions",
+  "ignoredOptionalDependencies",
+] as const;
+
+const pnpmWorkspaceLargeKeys = [
+  "catalog",
+  "catalogs",
+  "minimumReleaseAgeExclude",
+  "trustPolicyExclude",
+] as const;
+
+const pnpmWorkspaceAfterScalarKeys = [
+  ...pnpmWorkspaceStructuredKeys,
+  ...pnpmWorkspaceLargeKeys,
+];
+
 export async function pnpm(
   options: OptionsPnpm,
 ): Promise<TypedFlatConfigItem[]> {
@@ -88,72 +115,38 @@ export async function pnpm(
             "error",
             {
               order: [
-                // @keep-sorted
-                // eslint-disable-next-line unicorn/no-useless-spread
-                ...[
-                  "cacheDir",
-                  "catalogMode",
-                  "cleanupUnusedCatalogs",
-                  "dedupeDirectDeps",
-                  "deployAllFiles",
-                  "enablePrePostScripts",
-                  "engineStrict",
-                  "extendNodePath",
-                  "hoist",
-                  "hoistPattern",
-                  "hoistWorkspacePackages",
-                  "ignoreCompatibilityDb",
-                  "ignoreScripts",
-                  "ignoreWorkspaceRootCheck",
-                  "minimumReleaseAge",
-                  "modulesDir",
-                  "nodeLinker",
-                  "nodeVersion",
-                  "optimisticRepeatInstall",
-                  "pmOnFail",
-                  "preferSymlinkedExecutables",
-                  "preferWorkspacePackages",
-                  "publicHoistPattern",
-                  "registrySupportsTimeField",
-                  "requiredScripts",
-                  "resolutionMode",
-                  "savePrefix",
-                  "scriptShell",
-                  "shamefullyHoist",
-                  "shellEmulator",
-                  "stateDir",
-                  "supportedArchitectures",
-                  "symlink",
-                  "tag",
-                  "trustPolicy",
-                  "trustPolicyExclude",
-                  "updateNotifier",
-                ],
-
-                // Packages and dependencies
+                // Workspace definition
                 "packages",
-                "overrides",
-                "patchedDependencies",
 
-                // Catalogs
-                "catalog",
-                "catalogs",
+                // Scalar & general settings (catch-all, sorted alphabetically)
+                {
+                  keyPattern: `^(?!(?:${pnpmWorkspaceAfterScalarKeys.join("|")})$).+$`,
+                  order: { type: "asc" },
+                },
 
-                // Other
-                "minimumReleaseAgeExclude",
-                "allowBuilds",
-                "allowedDeprecatedVersions",
-                "allowUnusedPatches",
-                "configDependencies",
-                "ignoredOptionalDependencies",
-                "packageExtensions",
-                "peerDependencyRules",
+                // Structured dependency & build policy blocks
+                ...pnpmWorkspaceStructuredKeys,
+
+                // Large reference & exclusion blocks at the bottom
+                ...pnpmWorkspaceLargeKeys,
               ],
               pathPattern: "^$",
             },
             {
               order: { type: "asc" },
               pathPattern: ".*",
+            },
+          ],
+          "yaml/sort-sequence-values": [
+            "error",
+            {
+              order: { type: "asc" },
+              pathPattern:
+                "^(?:minimumReleaseAgeExclude|trustPolicyExclude|onlyBuiltDependencies|ignoredBuiltDependencies|neverBuiltDependencies|ignoredOptionalDependencies)$",
+            },
+            {
+              order: { type: "asc" },
+              pathPattern: "^peerDependencyRules\\.(?:allowAny|ignoreMissing)$",
             },
           ],
         },

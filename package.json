@@ -2,9 +2,10 @@
   "name": "@so1ve/codestyle-config-monorepo",
   "private": true,
   "packageManager": "pnpm@11.25.0",
-  "author": "Ray <i@mk1.io> (https://github.com/so1ve/)",
   "type": "module",
   "description": "Monorepo for Ray's codestyle config.",
+  "author": "Ray <i@mk1.io> (https://github.com/so1ve/)",
+  "license": "MIT",
   "homepage": "https://github.com/so1ve/codestyle-config#readme",
   "repository": {
     "type": "git",
@@ -13,7 +14,6 @@
   "bugs": {
     "url": "https://github.com/so1ve/codestyle-config/issues"
   },
-  "license": "MIT",
   "scripts": {
     "build": "tsdown --workspace.include packages/eslint-plugin && nr typegen && tsdown",
     "lint": "eslint . && prettier . --check",

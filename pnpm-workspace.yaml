@@ -1,13 +1,26 @@
+packages:
+  - packages/*
+
 gitChecks: false
 ignoreWorkspaceRootCheck: true
 minimumReleaseAge: 0
 shellEmulator: true
-
-packages:
-  - packages/*
+strictPeerDependencies: false
 
 overrides:
   typescript: npm:typescript-native-bridge@6.0.3-bridge.15.tsgo.7.0.2
+
+peerDependencyRules:
+  ignoreMissing:
+    - eslint
+    - eslint-plugin-import
+    - prettier
+    - svelte
+    - typescript
+
+allowBuilds:
+  esbuild: true
+  unrs-resolver: true
 
 catalog:
   find-up-simple: ^1.0.1
@@ -80,17 +93,3 @@ catalogs:
     prettier-plugin-jsdoc: ^1.8.1
     prettier-plugin-svelte: ^4.2.0
     prettier-plugin-toml: ^2.0.6
-
-allowBuilds:
-  esbuild: true
-  unrs-resolver: true
-
-peerDependencyRules:
-  ignoreMissing:
-    - typescript
-    - svelte
-    - eslint-plugin-import
-    - eslint
-    - prettier
-
-strictPeerDependencies: false

@@ -3,16 +3,16 @@
     "composite": true,
     "target": "ESNext",
     "lib": ["ESNext"],
-    "moduleDetection": "force",
     "module": "ESNext",
     "moduleResolution": "Bundler",
+    "moduleDetection": "force",
+    "esModuleInterop": true,
+    "noEmit": true,
     "resolveJsonModule": true,
-    "types": ["node"],
+    "skipDefaultLibCheck": true,
+    "skipLibCheck": true,
     "strict": true,
     "strictNullChecks": true,
-    "noEmit": true,
-    "esModuleInterop": true,
-    "skipDefaultLibCheck": true,
-    "skipLibCheck": true
+    "types": ["node"]
   }
 }
