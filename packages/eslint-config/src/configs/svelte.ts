@@ -78,7 +78,7 @@ export async function svelte({
             ignoreReadBeforeAssign: true,
           },
         ],
-        "svelte/sort-attributes": "error",
+        "svelte/prefer-svelte-reactivity": "off",
         "svelte/spaced-html-comment": ["error", "always"],
 
         ...overrides,

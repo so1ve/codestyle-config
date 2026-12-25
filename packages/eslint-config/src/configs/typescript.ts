@@ -68,6 +68,7 @@ export const typescript = async ({
 
       // Override JS
       "no-useless-constructor": "off",
+      "no-void": ["error", { allowAsStatement: true }],
       "object-curly-spacing": "off",
 
       // so1ve
@@ -221,7 +222,6 @@ export const typescript = async ({
       "dot-notation": "off",
       "no-implied-eval": "off",
       "no-throw-literal": "off",
-      "no-void": ["error", { allowAsStatement: true }],
       "ts/array-type": ["error", { default: "array", readonly: "array" }],
       "ts/await-thenable": "error",
       "ts/consistent-generic-constructors": "error",
