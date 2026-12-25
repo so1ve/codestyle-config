@@ -12,11 +12,14 @@ import { renameRules } from "../utils";
 
 export const typescript = async ({
   componentExts = [],
+  typeAwareComponentExts = componentExts,
   parserOptions,
   overrides,
 }: OptionsTypeScriptParserOptions &
   OptionsComponentExts &
-  OptionsOverrides = {}): Promise<TypedFlatConfigItem[]> => [
+  OptionsOverrides & {
+    typeAwareComponentExts?: string[];
+  } = {}): Promise<TypedFlatConfigItem[]> => [
   {
     name: "so1ve/typescript/setup",
     // Install the plugins without globs, so they can be configured separately.
@@ -32,7 +35,7 @@ export const typescript = async ({
       parser: tseslint.parser,
       parserOptions: {
         sourceType: "module",
-        extraFileExtensions: componentExts.map((ext) => `.${ext}`),
+        extraFileExtensions: typeAwareComponentExts.map((ext) => `.${ext}`),
         ...(parserOptions as any),
       },
     },
@@ -190,7 +193,11 @@ export const typescript = async ({
   },
   {
     name: "so1ve/typescript/rules/type-aware",
-    files: [GLOB_TS, GLOB_TSX, ...componentExts.map((ext) => `**/*.${ext}`)],
+    files: [
+      GLOB_TS,
+      GLOB_TSX,
+      ...typeAwareComponentExts.map((ext) => `**/*.${ext}`),
+    ],
     ignores: [GLOB_MARKDOWN_CODE, GLOB_ASTRO_TS],
     languageOptions: {
       parser: tseslint.parser,

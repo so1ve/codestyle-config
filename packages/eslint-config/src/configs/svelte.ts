@@ -11,6 +11,7 @@ import { interopDefault } from "../utils";
 export async function svelte({
   overrides,
   svelteConfig,
+  typeAware = false,
   typescript,
 }: OptionsHasTypeScript & OptionsSvelte = {}): Promise<TypedFlatConfigItem[]> {
   const [parserSvelte, pluginSvelte] = await Promise.all([
@@ -41,6 +42,7 @@ export async function svelte({
       processor: pluginSvelte.processors[".svelte"],
       rules: {
         "no-self-assign": "off",
+        ...(typescript ? { "ts/prefer-nullish-coalescing": "off" } : {}),
       },
     },
     {
@@ -51,7 +53,7 @@ export async function svelte({
         parserOptions: {
           ...(typescript
             ? {
-                extraFileExtensions: [".svelte"],
+                ...(typeAware ? { extraFileExtensions: [".svelte"] } : {}),
                 parser: tseslint.parser as any,
               }
             : {}),
@@ -76,7 +78,6 @@ export async function svelte({
             ignoreReadBeforeAssign: true,
           },
         ],
-        "svelte/prefer-derived-over-derived-by": "error",
         "svelte/sort-attributes": "error",
         "svelte/spaced-html-comment": ["error", "always"],
 

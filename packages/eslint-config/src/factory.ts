@@ -128,16 +128,26 @@ export function so1ve(
     );
   }
 
+  const enableSvelteTypeAware =
+    typeof enableSvelte === "object" && !!enableSvelte.typeAware;
+
+  const typeAwareComponentExts = [...componentExts];
+
   if (enableVue) {
     componentExts.push("vue");
+    typeAwareComponentExts.push("vue");
   }
 
   if (enableAstro) {
     componentExts.push("astro");
+    typeAwareComponentExts.push("astro");
   }
 
   if (enableSvelte) {
     componentExts.push("svelte");
+    if (enableSvelteTypeAware) {
+      typeAwareComponentExts.push("svelte");
+    }
   }
 
   if (enableTypeScript) {
@@ -145,6 +155,7 @@ export function so1ve(
       typescript({
         componentExts,
         overrides: getOverrides(options, "typescript"),
+        typeAwareComponentExts,
       }),
     );
   }
@@ -191,6 +202,7 @@ export function so1ve(
           typeof enableSvelte === "object"
             ? enableSvelte.svelteConfig
             : undefined,
+        typeAware: enableSvelteTypeAware,
         typescript: !!enableTypeScript,
       }),
     );

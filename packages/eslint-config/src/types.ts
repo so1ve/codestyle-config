@@ -73,6 +73,16 @@ export interface OptionsSvelte extends OptionsOverrides {
    * `svelte-eslint-parser`.
    */
   svelteConfig?: Record<string, any>;
+
+  /**
+   * Enable type-aware linting for `.svelte` files.
+   *
+   * Type-aware rules remain enabled for `.svelte.ts` files regardless of this
+   * option.
+   *
+   * @default false
+   */
+  typeAware?: boolean;
 }
 
 export interface Options extends OptionsComponentExts {
